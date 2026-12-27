@@ -1,0 +1,14 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.AGNTBUY/agntbuy-jp",
+  "title": "AGNTBUY Japan | Web検索API料金比較",
+  "description": "検索APIの料金を比べたい、サーバー代の2年総額を知りたい。動画編集費と送料込み見積もりも比較。Compare web search API costs in Japan.",
+  "version": "1.1.0",
+  "websiteUrl": "https://agntbuy.aiapiintegration.workers.dev/search-api",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://agntbuy.aiapiintegration.workers.dev/mcp"
+    }
+  ]
+}

@@ -1,0 +1,138 @@
+{
+  "exa": {
+    "source": "https://exa.ai/pricing/",
+    "as_of": "2026-12-27",
+    "formula": "検索回数 × (モード単価 + ページ数 × 形式数 × Contents単価) ÷ 1000 USD。月枠内のみ無料",
+    "credit": 10,
+    "lite": 4,
+    "auto": 7,
+    "contents": 1
+  },
+  "tavily": {
+    "source": "https://docs.tavily.com/documentation/api-credits",
+    "as_of": "2026-12-27",
+    "formula": "Basicの無料枠超過クレジット × 単価（ミル）÷ 1000 USD",
+    "free": 1000,
+    "mills": 8,
+    "project": 4000,
+    "monthly": 30
+  },
+  "firecrawl": {
+    "source": "https://www.firecrawl.dev/pricing",
+    "as_of": "2026-12-27",
+    "formula": "ceil(max(0, 回数 × (Instant + 取得ページ数 × scrape) − 無料枠) ÷ 追加単位) × 追加料金 USD",
+    "free": 1000,
+    "instant": 2,
+    "scrape": 1,
+    "block": 2500,
+    "usd": 5,
+    "hobby": 15000,
+    "monthly": 19
+  },
+  "apple": {
+    "source": "https://www.apple.com/jp/final-cut-pro/",
+    "as_of": "2026-12-27",
+    "formula": "Mac買い切り額とApple Creator Studio月額 × 有料月数を比較。試用・学割なし",
+    "monthly": 1780,
+    "once": 50000
+  },
+  "hosting": {
+    "sakura": {
+      "source": "https://rs.sakura.ad.jp/plan/",
+      "as_of": "2026-12-27",
+      "formula": "初期費用 + 12か月契約額 + 更新12か月分（更新額未確定なら現行と同額と仮定）",
+      "name": "さくらのレンタルサーバ",
+      "plan": "ライト",
+      "initial": 0,
+      "renewal": null,
+      "note": "12か月一括。静的サイト向け。",
+      "year": 1980,
+      "details": "https://rs.sakura.ad.jp/assets/json/plan-price.json",
+      "restriction": "https://rs.sakura.ad.jp/column/rs/choosing-plan/"
+    },
+    "lolipop": {
+      "source": "https://lolipop.jp/pricing/",
+      "as_of": "2026-12-27",
+      "formula": "初期費用 + 12か月契約額 + 更新12か月分（更新額未確定なら現行と同額と仮定）",
+      "name": "ロリポップ！",
+      "plan": "エコノミー",
+      "initial": 0,
+      "renewal": null,
+      "note": "新規・更新とも同額。",
+      "monthly": 231,
+      "details": "https://lolipop.jp/info/news/8046/"
+    },
+    "conoha": {
+      "source": "https://www.conoha.jp/wing/pricing/",
+      "as_of": "2026-12-27",
+      "formula": "初期費用 + 12か月契約額 + 更新12か月分（更新額未確定なら現行と同額と仮定）",
+      "name": "ConoHa WING",
+      "plan": "WINGパック ベーシック",
+      "initial": 0,
+      "renewal": null,
+      "note": "12か月分を前払い。同期間で自動更新。税の端数処理で差が出る場合があります。",
+      "monthly": 1089,
+      "incident": "https://www.conoha.jp/wing/news/?ap=2015055114",
+      "incident_checked": "2026-12-27"
+    },
+    "xserver": {
+      "source": "https://www.xserver.ne.jp/price/",
+      "as_of": "2026-12-27",
+      "formula": "初期費用 + 12か月契約額 + 更新12か月分（更新額未確定なら現行と同額と仮定）",
+      "name": "エックスサーバー",
+      "plan": "スタンダード",
+      "initial": 0,
+      "renewal": null,
+      "note": "12か月分を一括前払い。",
+      "monthly": 1100
+    }
+  },
+  "editors": {
+    "kdenlive": {
+      "source": "https://kdenlive.org/",
+      "as_of": "2026-12-25",
+      "formula": "公式配布版の本体価格（円）",
+      "product": "Kdenlive",
+      "edition": "無料版",
+      "use": "マルチカメラ撮影の映像を切り替える",
+      "jpy": 0
+    },
+    "openshot": {
+      "source": "https://www.openshot.org/",
+      "as_of": "2026-12-25",
+      "formula": "公式配布版の本体価格（円）",
+      "product": "OpenShot",
+      "edition": "無料版",
+      "use": "透かしなしで書き出す・複数トラックを重ねる",
+      "jpy": 0
+    },
+    "shotcut": {
+      "source": "https://shotcut.org/",
+      "as_of": "2026-12-25",
+      "formula": "公式配布版の本体価格（円）",
+      "product": "Shotcut",
+      "edition": "無料版",
+      "use": "異なる形式の素材を変換せずに編集する",
+      "jpy": 0
+    },
+    "resolve": {
+      "source": "https://www.blackmagicdesign.com/jp/products/davinciresolve/studio",
+      "as_of": "2026-12-25",
+      "formula": "公式配布版の本体価格（円）",
+      "product": "DaVinci Resolve",
+      "edition": "無料版",
+      "use": "映像編集とカラー調整を一つの環境で行う",
+      "jpy": 0
+    },
+    "studio": {
+      "source": "https://www.blackmagicdesign.com/jp/products/davinciresolve/studio",
+      "as_of": "2026-12-27",
+      "formula": "公式配布版の本体価格（円）",
+      "product": "DaVinci Resolve",
+      "edition": "Studio",
+      "use": "時間方向のノイズ除去とAIによる空間ノイズ除去を使う",
+      "jpy": 51980
+    }
+  },
+  "extraPages": []
+}

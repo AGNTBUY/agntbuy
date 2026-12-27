@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "agntbuy-jp": {
+      "type": "http",
+      "url": "https://agntbuy.aiapiintegration.workers.dev/mcp"
+    }
+  }
+}
