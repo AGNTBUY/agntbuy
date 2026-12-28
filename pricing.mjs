@@ -73,13 +73,36 @@ function searchCost(q){
   })}
  return {pricing_inputs:{exa:E,tavily:T,firecrawl:F},exa,freshness,pages,freshness_info,scope,pricing_revision:earliest([T,F,E]),firecrawl_total_status:pending?'needs_pages':pages?'search_and_scrape':'search_only',checked:earliest([T,F,E]),searches:n,budget_usd:b,offers,lowest_monthly_usd:best?.usd??null,
  answer:scope+'Exa Lite（鮮度制御不可）は'+exa.modes[0].status+'。Autoは'+exa.modes[1].status+'。'+(best?offers.filter(x=>x.status==='条件内'&&x.usd===best.usd).map(x=>x.provider+' '+x.plan).join('・')+' がTavily・Firecrawlの月額枠内で月 $'+best.usd:'Tavily・Firecrawlの月額枠に該当なし（Exaと従量は別枠）'),
- conditions:'各回最大10件。無料枠未使用、固定枠は超過課金・年払いなし。鮮度指定でも最新の事実は保証されません。税別USD試算。日本での契約資格・商用利用・更新条件・税額は要確認。契約には本人承認が必要。現在、紹介報酬はありません。',
+ conditions:'各回最大10件。無料枠未使用、固定枠は超過課金・年払いなし。鮮度指定でも最新の事実は保証されません。税別USD試算。日本での契約資格・商用利用・更新条件・税額は要確認。契約には本人承認が必要。検索APIの紹介報酬はありません。',
  card_free_providers:free,conditional,card_status:'unknown',assumed_unused_free_credits_per_provider:T.free===F.free?F.free:null,
  metered_note:'Tavily・Firecrawlのカード不要枠（各社の無料枠未使用時）で足りる単一サービス：'+(free.join('・')||'該当確認なし')+'。'+scope+'従量試算は固定枠の順位外。実残高・支払設定・利用資格は未確認。',
  usage_source:'https://docs.firecrawl.dev/features/search',purchase:false}
 }
 const appleCost=()=>({...rates.apple,two_year_monthly_jpy:rates.apple.monthly*24})
+function household(category){
+ const fiber=category==='fiber',types=fiber?['flat','house']:['monthly']
+ const results=Object.entries(rates[category]).map(([id,x])=>{
+  const scenarios={}
+  for(const key of types){
+   const monthly=x[key],first=x.first??monthly,work=fiber?x.work:0
+   const cancel=fiber?x['cancel_'+key]:x.percent?(x.term-24)*monthly*x.percent/100:x.cancel
+   const known=[first,monthly,work,cancel,x.initial].every(Number.isSafeInteger)
+   const subtotal=known?first+monthly*23+work+x.initial+cancel:null
+   const total=known&&!x.partial?subtotal:null
+   const promotional=total!==null&&x.discount?total-x.free_months*monthly-x.discount_months*x.discount:null
+   scenarios[key]={monthly:monthly??null,cancellation:cancel??null,total,subtotal,promotional,
+    calculation:known?[first,monthly+'×23',work,x.initial,cancel].join(' + ')+' = '+subtotal:null}
+  }
+  return {id,...x,scenarios}
+ })
+ const ranking=Object.fromEntries(types.map(key=>[key,results.filter(x=>x.scenarios[key].total!==null)
+  .sort((a,b)=>a.scenarios[key].total-b.scenarios[key].total).map(x=>x.id)]))
+ return {page:'https://agntbuy.aiapiintegration.workers.dev/'+category,currency:'JPY',months:24,results,ranking,assumption:fiber?
+ '新規・平日標準派遣、24か月目解約。通常月額24回の基準額順。開通月の日割り・機器・オプション別。キャッシュバックの条件と受取時期は未確認のため控除せず、受取後の額は未確認。':
+ '24か月目解約。水道・電気代別。水の単価・注文ノルマ等は明示したもの以外未確認。'}
+}
 function published(category){
+ if(category==='fiber'||category==='water')return household(category)
  if(category==='hosting')return {currency:'JPY',months:24,results:hosts,assumption:'更新額nullは現行年額で試算。移行費・オプション別、将来の請求額は未確認。',notice:notice()}
  if(category==='editors')return {currency:'JPY',results:offers,final_cut_pro:appleCost()}
  return null
