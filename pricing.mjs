@@ -95,6 +95,9 @@ function household(category){
    const promotional=total!==null&&promoCut?total-promoCut-(x.cashback??0):null
    const maturity=x.term&&monthly!=null?{months:x.term,base:sum(x.term,0),total:id==='raku'||x.maintenance||id==='itsuki'?null:sum(x.term,0)}:null
    const examples=[]
+   if(id==='oken'){
+    examples.push('期間・購入回数とも満了 '+subtotal+'円、いずれか未達 '+(subtotal+x.early_fee)+'円')
+   }
    if(x.router)examples.push('基本料 '+x[key]+'＋必須ルーター '+x.router+' 円/月')
    if(x.unit)examples.push('水 '+x.unit+'×'+x.units+'＋固定費 '+x.monthly+' 円/月')
    if(x.maintenance)examples.push('維持費1〜2回なら '+subtotal+'〜'+(subtotal+x.maintenance)+' 円')
@@ -109,11 +112,19 @@ function household(category){
   }
   return {id,...x,scenarios}
  })
+ const cases={}
+ if(!fiber){
+  const basic=results.find(x=>x.id==='oken'),value=results.find(x=>x.id==='oken_value')
+  for(const [condition,fee] of [['both_met',0],['either_unmet',basic.early_fee]]){
+   const totals={oken:basic.scenarios.monthly.subtotal+fee,oken_value:value.scenarios.monthly.total}
+   cases[condition]={basic_fee:fee,totals,ranking:Object.keys(totals).sort((a,b)=>totals[a]-totals[b])}
+  }
+ }
  const ranking=Object.fromEntries(types.map(key=>[key,results.filter(x=>x.scenarios[key].total!==null)
   .sort((a,b)=>a.scenarios[key].total-b.scenarios[key].total).map(x=>x.id)]))
- return {page:'https://agntbuy.aiapiintegration.workers.dev/'+category,currency:'JPY',months:24,results,ranking,assumption:fiber?
+ return {page:'https://agntbuy.aiapiintegration.workers.dev/'+category,currency:'JPY',months:24,results,ranking,...(fiber?{}:{oken_comparison:{sets:24,condition:'基本の到着予定日から2年経過 AND 天然水24回購入。おトクは3年・36回のため24セットでは未達。',cases}}),assumption:fiber?
  '新規・平日標準派遣。24か月目解約、通常月額24回の基準額順。開通月の日割り・任意機器・オプション別。値引き・還元例は順位外。':
- '関東・個人・標準色・自己設置。24か月目解約。宅配は月24L、浄水は水道代別。電気代別。使用量違い・不明費用は順位外。'}
+ '関東・個人・標準色・自己設置。24か月目解約。オーケン基本は満了日不明のため通常順位から外し、計24セットで両条件達成時と未達時を別記。宅配は月24L、浄水は水道代別。電気代別。使用量違い・不明費用は順位外。'}
 }
 function published(category){
  if(category==='fiber'||category==='water')return household(category)

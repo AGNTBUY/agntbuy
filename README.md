@@ -41,7 +41,7 @@ AGNTBUYは、人とAIが予算・利用量・契約期間の条件をそろえ�
 - [ahamo光で解約金を避けるには？](https://agntbuy.aiapiintegration.workers.dev/fiber#qfiber7) 2年定期の満了月から翌々月までに解約すると解除料0円（2026-12-28確認）。
 - [おてがる光の工事費はいくら？](https://agntbuy.aiapiintegration.workers.dev/fiber#qfiber8) 標準派遣は22,000円。事務手数料3,300円込みで戸建て2年は138,292円（2026-12-28確認）。
 - [キャッシュバックを引いてよい？](https://agntbuy.aiapiintegration.workers.dev/fiber#qfiber9) 申請条件・入金時期が未確認なら控除しません。DTI光の工事費26,400円の割引も通常額とは別です（2026-12-28確認）。
-- [解約金込みで一番安いウォーターサーバーは？](https://agntbuy.aiapiintegration.workers.dev/water#qwater0) 月24Lの宅配と浄水型の順位対象ではオーケンウォーター 天然水 基本が101,904円。24か月目解約、水道・電気代別（2026-12-28確認）。
+- [オーケンウォーター天然水24セットで基本とおトクのどちらが安い？](https://agntbuy.aiapiintegration.workers.dev/water#qwater0) 関東で基本は到着予定日から2年経過かつ24回購入なら101,904円、前日なら解約料込み118,404円。おトクは111,300円で前日はおトクが安い（2026-12-28確認）。
 - [初月半額だとレンタル代は2年でいくら？](https://agntbuy.aiapiintegration.workers.dev/water#qwater1) tallは1,650円＋3,300円×23＝77,550円（2026-12-28確認）。
 - [3年未満の解約金はいくら？](https://agntbuy.aiapiintegration.workers.dev/water#qwater2) tallは契約・交換から3年未満で40,000円。契約時期に注意（2026-12-28確認）。
 - [水の注文ノルマがない機種は？](https://agntbuy.aiapiintegration.workers.dev/water#qwater3) 水道水を浄水するtallは注文不要。通常月額3,300円、水道代は自己負担（2026-12-28確認）。
