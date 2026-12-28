@@ -21,17 +21,17 @@ AGNTBUYは、人とAIが予算・利用量・契約期間の条件をそろえ�
 
 ## 光回線とウォーターサーバーの2年総額は？
 
-- [マンションで2年総額が一番安い光回線は？](https://agntbuy.aiapiintegration.workers.dev/fiber#qfiber0) 通常料金で計算できる2社ではDTI光 1ギガが124,740円。新規・標準派遣・24か月目解約、特典なし（2026-12-28確認）。
+- [マンションで2年総額が一番安い光回線は？](https://agntbuy.aiapiintegration.workers.dev/fiber#qfiber0) 通常料金で計算できる5社ではおてがる光が111,892円。新規・標準派遣・24か月目解約、特典なし（2026-12-28確認）。
 - [戸建てで工事費込みの2年総額はいくら？](https://agntbuy.aiapiintegration.workers.dev/fiber#qfiber1) DTI光は156,420円。事務手数料・工事費込み（2026-12-28確認）。
 - [解約金がかからない光回線は？](https://agntbuy.aiapiintegration.workers.dev/fiber#qfiber2) DTI光は違約金0円。工事費残債は別（2026-12-28確認）。
 - [マンションで月額割引も含めると？](https://agntbuy.aiapiintegration.workers.dev/fiber#qfiber3) ＠nifty光は開通月無料と月額割引を適用すると107,624円。24か月目の解除料込み（2026-12-28確認）。
 - [戸建ての割引後は？](https://agntbuy.aiapiintegration.workers.dev/fiber#qfiber4) ＠nifty光は同条件で139,700円（2026-12-28確認）。
 - [開通から24か月で契約満了になる？](https://agntbuy.aiapiintegration.workers.dev/fiber#qfiber5) ＠nifty光の2年プランは翌月から起算。開通月を含む24か月目は満了前（2026-12-28確認）。
-- [3年契約を2年でやめると？](https://agntbuy.aiapiintegration.workers.dev/fiber#qfiber6) BIGLOBE光の集合住宅は違約金3,000円。工事残債は別（2026-12-28確認）。
+- [BIGLOBE光プラスの工事費と還元を含む2年総額は？](https://agntbuy.aiapiintegration.workers.dev/fiber#qfiber6) 集合住宅は必須ルーター込みで163,350円。工事費全額値引き・還元受取後は91,950円（2026-12-28確認）。
 - [ahamo光で解約金を避けるには？](https://agntbuy.aiapiintegration.workers.dev/fiber#qfiber7) 2年定期の満了月から翌々月までに解約（2026-12-28確認）。
-- [おてがる光の工事費はいくら？](https://agntbuy.aiapiintegration.workers.dev/fiber#qfiber8) 設備なしの新規一括例は22,000円（2026-12-28確認）。
+- [おてがる光の工事費はいくら？](https://agntbuy.aiapiintegration.workers.dev/fiber#qfiber8) 標準派遣は22,000円。事務手数料3,300円込みで戸建て2年は138,292円（2026-12-28確認）。
 - [キャッシュバックを引いてよい？](https://agntbuy.aiapiintegration.workers.dev/fiber#qfiber9) 申請条件・入金時期が未確認なら控除しません。DTI光の工事費割引も通常額とは別です（2026-12-28確認）。
-- [解約金込みで一番安いウォーターサーバーは？](https://agntbuy.aiapiintegration.workers.dev/water#qwater0) 最安は未確定。every frecious tallは初月半額で24か月目解約なら117,550円。水道・電気代別（2026-12-28確認）。
+- [解約金込みで一番安いウォーターサーバーは？](https://agntbuy.aiapiintegration.workers.dev/water#qwater0) 月24Lの宅配と浄水型の順位対象ではオーケンウォーター 天然水 基本が101,904円。24か月目解約、水道・電気代別（2026-12-28確認）。
 - [初月半額だとレンタル代は2年でいくら？](https://agntbuy.aiapiintegration.workers.dev/water#qwater1) tallは1,650円＋3,300円×23＝77,550円（2026-12-28確認）。
 - [3年未満の解約金はいくら？](https://agntbuy.aiapiintegration.workers.dev/water#qwater2) tallは契約・交換から3年未満で40,000円。契約時期に注意（2026-12-28確認）。
 - [水の注文ノルマがない機種は？](https://agntbuy.aiapiintegration.workers.dev/water#qwater3) 水道水を浄水するtallは注文不要。水道代は自己負担（2026-12-28確認）。
@@ -40,7 +40,7 @@ AGNTBUYは、人とAIが予算・利用量・契約期間の条件をそろえ�
 - [自己設置の登録料は？](https://agntbuy.aiapiintegration.workers.dev/water#qwater6) アクアバンクの月払いでは3,300円（2026-12-28確認）。
 - [東京で宅配水1本はいくら？](https://agntbuy.aiapiintegration.workers.dev/water#qwater7) 富士おいしい水は1,388円の例。ケア費別（2026-12-28確認）。
 - [レンタル無料なら返却も無料？](https://agntbuy.aiapiintegration.workers.dev/water#qwater8) 富士おいしい水は返却時の送料・メンテナンス費が別途必要（2026-12-28確認）。
-- [水道代込みで比較できる？](https://agntbuy.aiapiintegration.workers.dev/water#qwater9) 家庭ごとに使用量・単価が異なるため水道代は未確認。浄水型では別途加算してください（2026-12-28確認）。
+- [オーケン天然水おトクを3年使うと？](https://agntbuy.aiapiintegration.workers.dev/water#qwater9) 月1セットで24か月解約は111,300円、36回購入し3年満了なら142,200円（2026-12-28確認）。
 
 ## AIからどう使う？ MCP接続方法
 

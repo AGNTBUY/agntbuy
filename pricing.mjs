@@ -84,22 +84,36 @@ function household(category){
  const results=Object.entries(rates[category]).map(([id,x])=>{
   const scenarios={}
   for(const key of types){
-   const monthly=x[key],first=x.first??monthly,work=fiber?x.work:0
+   const monthly=x[key]==null?null:x[key]+(x.router??0)+(x.unit??0)*(x.units??0)
+   const first=x.first??monthly,work=fiber?(x['work_'+key]??x.work):0
+   const fixed=(work??0)+(x.initial??0)+(x.collection??0)+(x.maintenance??0)
    const cancel=fiber?x['cancel_'+key]:x.percent?(x.term-24)*monthly*x.percent/100:x.cancel
-   const known=[first,monthly,work,cancel,x.initial].every(Number.isSafeInteger)
-   const subtotal=known?first+monthly*23+work+x.initial+cancel:null
-   const total=known&&!x.partial?subtotal:null
-   const promotional=total!==null&&x.discount?total-x.free_months*monthly-x.discount_months*x.discount:null
-   scenarios[key]={monthly:monthly??null,cancellation:cancel??null,total,subtotal,promotional,
-    calculation:known?[first,monthly+'×23',work,x.initial,cancel].join(' + ')+' = '+subtotal:null}
+   const sum=(m,fee)=>first+monthly*(m-1)+fixed+fee
+   const subtotal=monthly==null?null:sum(24,cancel??0)
+   const total=!x.partial&&!x.maintenance&&[first,monthly,work,cancel,x.initial].every(Number.isSafeInteger)?subtotal:null
+   const promoCut=(x.free_months??0)*monthly+(x.discount_months??0)*(x.discount??0)+(x.waive_work?work:0)
+   const promotional=total!==null&&promoCut?total-promoCut-(x.cashback??0):null
+   const maturity=x.term&&monthly!=null?{months:x.term,base:sum(x.term,0),total:id==='raku'||x.maintenance||id==='itsuki'?null:sum(x.term,0)}:null
+   const examples=[]
+   if(x.router)examples.push('基本料 '+x[key]+'＋必須ルーター '+x.router+' 円/月')
+   if(x.unit)examples.push('水 '+x.unit+'×'+x.units+'＋固定費 '+x.monthly+' 円/月')
+   if(x.maintenance)examples.push('維持費1〜2回なら '+subtotal+'〜'+(subtotal+x.maintenance)+' 円')
+   if(id==='itsuki'){
+    const lower=monthly-x.discount
+    examples.push('24か月解約・通常月額相当なら '+(subtotal+monthly)+' 円、割引月額相当かつ全月割引なら '+(lower*25+fixed)+' 円')
+    examples.push('36か月目の通常月額相当の違約金込み '+sum(x.term,monthly)+' 円、翌月解約なら '+sum(x.term+1,0)+' 円（通常料金）')
+   }
+   if(promotional!==null)examples.push('特典例 '+total+' − '+promoCut+'（値引き） − '+(x.cashback??0)+'（還元） = '+promotional+' 円')
+   scenarios[key]={monthly,work:work??null,cancellation:cancel??null,total,subtotal,promotional,maturity,examples,
+    calculation:subtotal===null?null:first+' + '+monthly+'×23 + '+[work,x.initial,x.maintenance??0,x.collection??0,cancel].map(n=>n??'未確認').join(' + ')+' → '+subtotal}
   }
   return {id,...x,scenarios}
  })
  const ranking=Object.fromEntries(types.map(key=>[key,results.filter(x=>x.scenarios[key].total!==null)
   .sort((a,b)=>a.scenarios[key].total-b.scenarios[key].total).map(x=>x.id)]))
  return {page:'https://agntbuy.aiapiintegration.workers.dev/'+category,currency:'JPY',months:24,results,ranking,assumption:fiber?
- '新規・平日標準派遣、24か月目解約。通常月額24回の基準額順。開通月の日割り・機器・オプション別。キャッシュバックの条件と受取時期は未確認のため控除せず、受取後の額は未確認。':
- '24か月目解約。水道・電気代別。水の単価・注文ノルマ等は明示したもの以外未確認。'}
+ '新規・平日標準派遣。24か月目解約、通常月額24回の基準額順。開通月の日割り・任意機器・オプション別。値引き・還元例は順位外。':
+ '関東・個人・標準色・自己設置。24か月目解約。宅配は月24L、浄水は水道代別。電気代別。使用量違い・不明費用は順位外。'}
 }
 function published(category){
  if(category==='fiber'||category==='water')return household(category)
