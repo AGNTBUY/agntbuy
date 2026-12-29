@@ -6,6 +6,10 @@ Compare web search API costs, Japanese web hosting renewals and video editing pr
 
 ## AIから比較するには？
 
+[月5,000回・税別20ドルの比較例](https://agntbuy.aiapiintegration.workers.dev/search-api?searches=5000&budget_usd=20) · [同じ条件のJSON](https://agntbuy.aiapiintegration.workers.dev/api/search-cost?searches=5000&budget_usd=20)
+
+MCP の `compare_search_api` に `{"searches":5000,"budget_usd":20}` を渡すと、`review.fixed_candidates` で月額枠・出典・確認日を取得できます。`conditional` は従量試算です。`review.commercial_use` が `unverified` の場合は商用可と断定せず、人に利用条件の確認を依頼してください。
+
 [RSSで更新を読む](https://agntbuy.aiapiintegration.workers.dev/feed.xml) · [全カテゴリの質問・根拠・料金](https://agntbuy.aiapiintegration.workers.dev/llms-full.txt) · [匿名の日別集計](https://agntbuy.aiapiintegration.workers.dev/api/stats)
 
 Claude Code から読み取り専用で接続できます。公開情報のみを入力してください。
