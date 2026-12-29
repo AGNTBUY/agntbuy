@@ -37,7 +37,7 @@ AGNTBUYは、人とAIが予算・利用量・契約期間の条件をそろえ�
 - [マンションで月額割引も含めると？](https://agntbuy.aiapiintegration.workers.dev/fiber#qfiber3) ＠nifty光は開通月無料と月額割引を適用すると107,624円。24か月目の解除料込み（2026-12-28確認）。
 - [戸建ての割引後は？](https://agntbuy.aiapiintegration.workers.dev/fiber#qfiber4) ＠nifty光は開通月無料・月額割引・24か月目解除料込みで139,700円（2026-12-28確認）。
 - [開通から24か月で契約満了になる？](https://agntbuy.aiapiintegration.workers.dev/fiber#qfiber5) ＠nifty光の2年プランは翌月から起算。開通月を含む24か月目は満了前で、集合住宅の解除料は3,630円（2026-12-28確認）。
-- [BIGLOBE光プラスの工事費と還元を含む2年総額は？](https://agntbuy.aiapiintegration.workers.dev/fiber#qfiber6) 集合住宅は必須ルーター込みで163,350円。工事費全額値引き・還元受取後は91,950円（2026-12-28確認）。
+- [5Gが1月、光工事が4月のBIGLOBE光プラスを課金開始から24か月目に解約。マンションの解除料と工事費値引き残りは？](https://agntbuy.aiapiintegration.workers.dev/fiber#qfiber6) 2027年1月に5G、4月に光が開通すると2029年1月の解除料は0円。21回値引き済みなら残り3回は集合3,300円、戸建4,950円相当。分割残債は請求開始時期などで異なる（2026-12-29確認）。
 - [ahamo光で解約金を避けるには？](https://agntbuy.aiapiintegration.workers.dev/fiber#qfiber7) 2年定期の満了月から翌々月までに解約すると解除料0円（2026-12-28確認）。
 - [おてがる光の工事費はいくら？](https://agntbuy.aiapiintegration.workers.dev/fiber#qfiber8) 標準派遣は22,000円。事務手数料3,300円込みで戸建て2年は138,292円（2026-12-28確認）。
 - [キャッシュバックを引いてよい？](https://agntbuy.aiapiintegration.workers.dev/fiber#qfiber9) 申請条件・入金時期が未確認なら控除しません。DTI光の工事費26,400円の割引も通常額とは別です（2026-12-28確認）。
