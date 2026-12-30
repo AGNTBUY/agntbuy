@@ -1,4 +1,15 @@
 {
+  "perplexity_example": {
+    "source": "https://docs.perplexity.ai/docs/getting-started/pricing#search-api-pricing",
+    "as_of": "2026-12-30",
+    "formula": "成功リクエスト数 ÷ 1000 × モード別USD単価",
+    "fast": 1,
+    "web": 5,
+    "migration": "https://developers.google.com/custom-search/v1/overview",
+    "reference": "https://docs.perplexity.ai/api-reference/search-post",
+    "billing": "https://docs.perplexity.ai/docs/getting-started/projects",
+    "terms": "https://www.perplexity.ai/en-GB/hub/legal/perplexity-api-terms-of-service-search"
+  },
   "exa": {
     "source": "https://exa.ai/pricing/",
     "as_of": "2026-12-27",

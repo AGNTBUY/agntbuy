@@ -6,6 +6,8 @@ Compare web search API costs, Japanese web hosting renewals and video editing pr
 
 ## AIから比較するには？
 
+[Google Custom Search JSON APIの代替を月5,000回・20ドルで比較](https://agntbuy.aiapiintegration.workers.dev/search-api#qgoogle-search)（検索のみ）。REST・MCPでは上記回数と予算で本文追加取得・鮮度必須の指定がない場合、既存3社の順位とは別に `migration_example` を返します。
+
 [月5,000回・税別20ドルの比較例](https://agntbuy.aiapiintegration.workers.dev/search-api?searches=5000&budget_usd=20) · [同じ条件のJSON](https://agntbuy.aiapiintegration.workers.dev/api/search-cost?searches=5000&budget_usd=20)
 
 MCP の `compare_search_api` に `{"searches":5000,"budget_usd":20}` を渡すと、`review.fixed_candidates` で月額枠・出典・確認日を取得できます。`conditional` は従量試算です。`review.commercial_use` が `unverified` の場合は商用可と断定せず、人に利用条件の確認を依頼してください。
